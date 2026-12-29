@@ -1947,3 +1947,5 @@ input[type=range] {
   display: block;
   margin-top: 8px;
 }
+
+/* iPhone: kawasan di bawah aplikasi mengikut warna reka bentuk, bukan biru */html,body{background:#f1e3c8}html:has(.app.cahaya),html:has(.app.cahaya) body{background:#f3dcc0}html:has(.app.fanus),html:has(.app.fanus) body{background:#141623}
