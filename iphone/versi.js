@@ -1,0 +1,1 @@
+window.VERSI={"n": 1, "v": "1.0", "baharu": ["Pelita Muslim Plus kini boleh dipasang pada iPhone dan iPad."], "en": ["Pelita Muslim Plus can now be installed on iPhone and iPad."]};
