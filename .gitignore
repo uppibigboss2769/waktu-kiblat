@@ -1,0 +1,6 @@
+*.jks
+*.keystore
+kata.txt
+*.apk
+*.zip
+!/Pelita-Muslim-Plus.apk
