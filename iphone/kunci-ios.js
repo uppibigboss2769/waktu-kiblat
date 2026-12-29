@@ -1,6 +1,6 @@
 /* jambatan bagi halaman bayaran pada iPhone */
 (function(){var Z=window.Lesen,q=new URLSearchParams(location.search),baru=q.has('baru'),U=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(U)||(/Macintosh/.test(U)&&navigator.maxTouchPoints>1),pasang=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,ralat='',n=0,sibuk=false;
-if(!ios&&!pasang){location.replace('../plus/');return}
+if(!ios&&!pasang){location.replace('../pelita/');return}
 function masuk(){location.replace('./'+location.hash)}
 async function hantar(){try{await Z.mohon();ralat=''}catch(e){ralat='internet'}lukis()}
 window.K={sedia:Z.pulih().then(Z.semakKod).catch(function(){}).then(function(){if(Z.sah()&&!baru){masuk();return new Promise(function(){})}}),pasang:pasang,
