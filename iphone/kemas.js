@@ -86,9 +86,9 @@
       }], [L("Nanti", "Later"), tutup]]);
     }
   }
-  var akhir = 0, tekan = false;
+  var akhir = 0, tekan = false, papar = 0, paparT = 0;
   async function semak(paksa) {
-    if (!paksa && !tekan && Date.now() - akhir < 36e5) return;
+    if (!paksa && !tekan && Date.now() - akhir < 25e3) return;
     if (document.querySelector(".mula,#kel") && !paksa) {
       setTimeout(semak, 3e3);
       return;
@@ -97,7 +97,7 @@
     var d;
     if (paksa) kata(L("Menyemak…", "Checking…"));
     try {
-      var r = await fetch((APK ? LAMAN : "") + "versi.json", { cache: "no-store" });
+      var r = await fetch((APK ? LAMAN : "") + "versi.json?t=" + Math.floor(Date.now() / 6e4), { cache: "no-store" });
       if (!r.ok) throw 0;
       d = await r.json();
     } catch (e) {
@@ -110,12 +110,15 @@
       if (paksa) kata(L("Ini sudah versi terkini.", "This is the latest version."));
       return;
     }
+    if (!paksa && !tekan && papar === d.n && Date.now() - paparT < 36e5) return;
     if (paksa) kata("");
     if (!tekan && !paksa) {
       var q = (baca("nanti") || "0 0").split(" ");
       if (+q[0] === d.n && Date.now() - q[1] < 864e5) return;
     }
     tekan = false;
+    papar = d.n;
+    paparT = Date.now();
     tunjuk(L("Versi baharu " + d.v + " sudah ada", "New version " + d.v + " is available"), en() && d.en || d.baharu || [], [[L("Kemas kini", "Update"), function() {
       pasang(d);
     }], [L("Nanti", "Later"), function() {
@@ -186,5 +189,5 @@
   });
   setInterval(function() {
     if (!document.hidden) semak();
-  }, 216e5);
+  }, window.__minit || 6e4);
 })();
