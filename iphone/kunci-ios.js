@@ -11,7 +11,7 @@ window.K={sedia:Z.pulih().then(Z.semakKod).catch(function(){}).then(function(){i
  galeri:function(u){var B=atob(u.split(',')[1]),f=new File([Uint8Array.from(B,function(c){return c.charCodeAt(0)})],'QR-Pelita-Muslim.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return true}return false}};
 /* setiap 1.5 saat dalam 5 minit pertama selepas kembali atau menekan "sudah bayar"; selepas itu setiap 9 saat */
 var mula=Date.now(),balik=true,es=null,sudah=false;
-function siap(){if(sudah||!Z.sah())return;sudah=true;if(es)es.close();Z.t('pilih','');Z.t('bayar','');terima()}
+function siap(){if(sudah||!Z.sah())return;sudah=true;if(es)es.close();Z.t('pilih','');Z.t('bayar','');terima();/* sahkan kepada Pelulus bahawa lesen sudah diterima oleh pemasangan ini */Z.mohon().catch(function(){})}
 async function pusing(){if(sibuk||sudah||document.hidden||!pasang)return;var z=Date.now(),beli=+Z.b('pilih')>0,i=n++;if(!Z.b('nama')||!(beli||!Z.sah()))return;if(!(beli&&(z-mula<3e5||z-(+Z.b('bayar')||0)<3e5))&&i%6&&!balik)return;sibuk=true;
  try{var ada=false,g=null,m=z-(+Z.b('mohon')||0);try{ada=await Z.semakAwan()}catch(e){g=e}if(beli&&!es)es=await Z.strim(siap).catch(function(){return null});if(!ada&&(m>12e5||(balik&&beli&&m>15e3)))await Z.mohon();balik=false;if(!ada&&(i%18===0||(g&&i%6===0)))ada=await Z.semak();if(ada&&Z.sah()){sibuk=false;siap();return}ralat=''}catch(e){ralat='internet'}sibuk=false;if(!sudah)lukis()}
 K.sedia.then(function(){if(pasang){Z.qr().catch(function(){});pusing();setInterval(pusing,1500);document.addEventListener('visibilitychange',function(){if(document.hidden){if(es){es.close();es=null}}else{mula=Date.now();balik=true;pusing()}})}});
