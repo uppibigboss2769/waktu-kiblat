@@ -4,4 +4,4 @@ Waktu solat, azan, kiblat, al-Quran dan panduan agama untuk Android, iPhone dan 
 
 **Laman rasmi dan muat turun:** https://uppibigboss2769.github.io/waktu-kiblat/pelita/
 
-© 2026 Muhammad Yusufi bin Yushaa. Hak cipta terpelihara.
+© 2026 Pelita Muslim. Hak cipta terpelihara.
