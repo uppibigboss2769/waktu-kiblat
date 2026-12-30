@@ -323,7 +323,7 @@ var _a;
  <div class="kad"><b>Reka bentuk</b><div class="rk">${REKA.map(([k2, n]) => `<button data-r="${k2}" aria-pressed="${S.reka === k2}"><img src="${k2}-k.webp" alt=""><span>${n}</span></button>`).join("")}</div></div>
  <div class="kad"><b>Waktu Asar</b><div class="tri dua"><button data-h="1" aria-pressed="${S.asar === 1}">Bayang 1 kali (Syafi‘i, Maliki, Hanbali)</button><button data-h="2" aria-pressed="${S.asar === 2}">Bayang 2 kali (Hanafi)</button></div></div>
  <div class="kad"><b>Pelarasan manual</b>${SOLAT.map((n) => `<div class="ats kc"><span>${NAMA[n]}</span><span class="tb"><button data-u="${n},-1" aria-label="Kurang satu minit ${NAMA[n]}">−</button><output>${(S.ubah[n] || 0) > 0 ? "+" : ""}${S.ubah[n] || 0} min</output><button data-u="${n},1" aria-label="Tambah satu minit ${NAMA[n]}">+</button></span></div>`).join("")}</div>
- <div class="kad"><b><span data-n>Pelita Muslim ${VERSI.v}</span></b><p class="kcl"><span data-n>${L2("Panduan harian seorang Muslim", "The Muslim’s Lamp: your daily guide")}</span></p><button class="nt" data-a="kels" role="switch" aria-checked="${S.kel !== false}"><i></i><span data-n><b>${L2("Tunjukkan kelebihan aplikasi", "Show what the app offers")}</b>${L2("Setiap kali aplikasi dibuka", "Every time the app opens")}</span></button><button class="tpi" data-a="kel" data-n>${L2("Lihat kelebihan sekarang", "See it now")}</button><button class="utama" data-a="versi">Semak versi baharu</button><p class="kcl" id="vst" data-n aria-live="polite"></p><button class="tpi" id="vno" data-a="vnotis" hidden>Beritahu saya tentang versi baharu</button></div>${baris("widget", "widget", "Widget", L2("Waktu solat terus pada skrin utama telefon", "Prayer times right on your home screen"))}${baris("aduan", "aduan", L2("Aduan dan cadangan", "Report a problem or suggestion"), ((_a2 = window.Aduan) == null ? void 0 : _a2.baru()) ? L2("Ada jawapan baharu", "You have a new reply") : L2("Beritahu kami jika ada masalah pada aplikasi", "Tell us if something is not working"))}${baris("tentang", "info", L2("Tentang aplikasi", "About this app"), L2("Kegunaan, versi dan pembangun", "What it does, version and developer"))}${baris("hakcipta", "hak", L2("Hak cipta", "Copyright"), "© 2026 Pelita Muslim")}${baris("privasi", "sulit", L2("Privasi", "Privacy"), L2("Data yang disimpan dan dihantar", "What is stored and sent"))}</div>`;
+ <div class="kad"><b><span data-n>Pelita Muslim ${VERSI.v}</span></b><p class="kcl"><span data-n>${L2("Panduan harian seorang Muslim", "The Muslim’s Lamp: your daily guide")}</span></p><button class="nt" data-a="kels" role="switch" aria-checked="${S.kel !== false}"><i></i><span data-n><b>${L2("Tunjukkan kelebihan aplikasi", "Show what the app offers")}</b>${L2("Setiap kali aplikasi dibuka", "Every time the app opens")}</span></button><button class="tpi" data-a="kel" data-n>${L2("Lihat kelebihan sekarang", "See it now")}</button><button class="utama" data-a="versi">Semak versi baharu</button><p class="kcl" id="vst" data-n aria-live="polite"></p>${WEB || !(NAT == null ? void 0 : NAT.semakan) ? "" : izin()[0] ? `<p class="kcl" id="smk">${L2("Pemberitahuan versi baharu: hidup.", "New version alerts: on.")}${+NAT.semakan() ? " " + L2("Semakan terakhir: ", "Last check: ") + (/* @__PURE__ */ new Date(+NAT.semakan())).toLocaleString(BHS === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + "." : ""}</p>` : `<p class="kcl" id="smk">${L2("Pemberitahuan dimatikan. Tuan tidak akan diberitahu tentang versi baharu atau azan.", "Notifications are off. You will not be told about new versions or the adhan.")}</p><button class="tpi" data-z="notis">${L2("Hidupkan pemberitahuan", "Turn on notifications")}</button>`}<button class="tpi" id="vno" data-a="vnotis" hidden>Beritahu saya tentang versi baharu</button></div>${baris("widget", "widget", "Widget", L2("Waktu solat terus pada skrin utama telefon", "Prayer times right on your home screen"))}${baris("aduan", "aduan", L2("Aduan dan cadangan", "Report a problem or suggestion"), ((_a2 = window.Aduan) == null ? void 0 : _a2.baru()) ? L2("Ada jawapan baharu", "You have a new reply") : L2("Beritahu kami jika ada masalah pada aplikasi", "Tell us if something is not working"))}${baris("tentang", "info", L2("Tentang aplikasi", "About this app"), L2("Kegunaan, versi dan pembangun", "What it does, version and developer"))}${baris("hakcipta", "hak", L2("Hak cipta", "Copyright"), "© 2026 Pelita Muslim")}${baris("privasi", "sulit", L2("Privasi", "Privacy"), L2("Data yang disimpan dan dihantar", "What is stored and sent"))}</div>`;
   }, jarakM2 = function(a, b, c, d) {
     const x = Math.sin((c - a) * R3 / 2), y = Math.sin((d - b) * R3 / 2);
     return 127420176e-1 * Math.asin(Math.min(1, Math.sqrt(x * x + Math.cos(a * R3) * Math.cos(c * R3) * y * y)));
@@ -590,7 +590,10 @@ var _a;
       const c = getComputedStyle(PRB);
       v = [c.paddingTop, c.paddingBottom, c.paddingLeft, c.paddingRight].map(parseFloat);
     }
-    if (v.length === 4 && v.every((x) => x >= 0)) [IT, IB, IL, IR] = v;
+    if (v.length === 4 && v.every((x) => x >= 0)) {
+      [IT, IB, IL, IR] = v;
+      IT += window.__jalur || 0;
+    }
   }, saiz2 = function() {
     const b = bentuk();
     if (b !== BTK && JK && H && $(".pentas,.luas", A)) {
@@ -1081,6 +1084,12 @@ var _a;
     sessionStorage.setItem("kalT", "1");
     kemas.beri(L2("Waktu solat dalam Kalendar hampir habis", "Prayer times in Calendar are running out"), L2("Tambah 60 hari lagi supaya widget dan peringatan diteruskan.", "Add 60 more days to keep the widget and reminders going."), [[L2("Tambah", "Add"), () => pergi("widget")], [L2("Nanti", "Later")]]);
   }, 9e3);
+  if (!WEB) setTimeout(() => {
+    if (!NAT || !S.siap || !window.kemas || izin()[0] || Date.now() - (+localStorage.getItem("izT") || 0) < 3 * 864e5) return;
+    if (document.querySelector("#kms:not([hidden]),#kel")) return;
+    localStorage.setItem("izT", Date.now());
+    kemas.beri(L2("Pemberitahuan dimatikan", "Notifications are off"), L2("Hidupkan supaya azan dan makluman versi baharu sampai kepada tuan.", "Turn them on to receive the adhan and new version alerts."), [[L2("Hidupkan", "Turn on"), () => NAT.minta("notis")], [L2("Nanti", "Later")]]);
+  }, 8e3);
   let tj;
   const jadualKemudian = () => {
     clearTimeout(tj);
