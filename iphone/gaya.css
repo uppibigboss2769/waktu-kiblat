@@ -1959,5 +1959,88 @@ input[type=range] {
 .wdg img.lebar {
   width: 320px;
 }
+#pil {
+  position: fixed;
+  z-index: 28;
+  left: 50%;
+  top: calc(12px + var(--at0,0px));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 12px 20px;
+  border-radius: 24px;
+  background: #fffaf0;
+  color: #1c1510;
+  border: 1px solid #c9a35c;
+  box-shadow: 0 10px 30px #0006;
+  font:
+    500 15px/1.35 "El Messiri",
+    Amiri,
+    sans-serif;
+  text-align: center;
+  pointer-events: none;
+  animation: plm .3s ease-out;
+}
+@keyframes plm {
+  from {
+    opacity: 0;
+  }
+}
+#pil b {
+  display: block;
+  font-size: 16.5px;
+}
+#pil span:empty {
+  display: none;
+}
+#rda {
+  position: fixed;
+  z-index: 27;
+  left: 50%;
+  top: calc(var(--at0,0px) - 40px);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fffaf0;
+  color: #8a6a2c;
+  border: 1px solid #c9a35c;
+  box-shadow: 0 6px 18px #0005;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translate(-50%, 0);
+  pointer-events: none;
+}
+#rda svg {
+  width: 24px;
+  height: 24px;
+}
+#rda.sdia {
+  color: #fff;
+  background: #0b4a8f;
+}
+#rda.lps {
+  transition: transform .25s, opacity .25s;
+}
+#rda.pus svg {
+  animation: pus .8s linear infinite;
+}
+@keyframes pus {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #rda.pus svg {
+    animation-duration: 3s;
+  }
+  #pil {
+    animation: none;
+  }
+}
+#kms {
+  max-height: calc(100vh - 28px - var(--at0,0px) - var(--ab0,0px));
+  overflow-y: auto;
+}
 
 /* iPhone: kawasan di bawah aplikasi mengikut warna reka bentuk, bukan biru */html,body{background:#f1e3c8}html:has(.app.cahaya),html:has(.app.cahaya) body{background:#f3dcc0}html:has(.app.fanus),html:has(.app.fanus) body{background:#141623}

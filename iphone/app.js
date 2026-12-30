@@ -155,6 +155,26 @@ var _a;
     const L = { n: nama, k, la: +la.toFixed(4), lo: +lo.toFixed(4), tz };
     if (q) L.z = q[0];
     return L;
+  }, pindah2 = function(la, lo) {
+    const L = S.lok, z0 = sumber2().z || "", N = kenal2(la, lo);
+    N.auto = 1;
+    const neg = N.k !== L.k;
+    S.lok = N;
+    if (neg) S.ubah = {};
+    const z = sumber2().z || "";
+    return { neg, zon: z !== z0, nama: N.n !== L.n, z, dulu: !!L.auto };
+  }, ambilLatar2 = function() {
+    if (!S.auto || !(NAT == null ? void 0 : NAT.lokLatar)) return;
+    try {
+      const o = JSON.parse(NAT.lokLatar() || "null");
+      if (o && o.t > S.lt && o.lok && isFinite(o.lok.la)) {
+        S.lok = o.lok;
+        S.ubah = o.ubah || {};
+        S.lt = o.t;
+        simpan();
+      }
+    } catch {
+    }
   }, skBulan2 = function() {
     const b = H.b, R = [];
     for (let i = 0; i < 31; i++) {
@@ -317,7 +337,7 @@ var _a;
     const nt = H.h.nota.length ? "<p>Latitud tinggi: syafak tidak hilang sepenuhnya pada tarikh ini, jadi had bahagian malam digunakan. Sila rujuk masjid setempat.</p>" : "";
     const oz = ofs(kini2(), S.lok.tz) !== -new Date(kini2()).getTimezoneOffset() * Mn ? "<p>Zon masa telefon berbeza daripada lokasi ini. Waktu di atas ialah waktu tempatan lokasi ini; azan tetap berbunyi pada saat yang betul.</p>" : "";
     return `<div class="lap"><h2>Tetapan</h2>${kadAkaun()}<button class="kad pgi" data-s="beri">${ik("beri", 26)}<span><b>Azan dan peringatan</b><i>Bunyi, kekuatan dan peringatan awal bagi setiap waktu</i></span><em>›</em></button><div class="kad"><b>Bahasa</b><div class="tri dua"><button data-g="ms" aria-pressed="${BHS === "ms"}">Melayu</button><button data-g="en" aria-pressed="${BHS === "en"}">English</button></div></div><div class="kad"><b data-n>${esc(S.lok.n)}</b><p class="kcl" data-n>${esc(negaraN(S.lok.k))} · ${S.lok.la.toFixed(3)}, ${S.lok.lo.toFixed(3)}</p>
- <button class="nt" data-a="auto" role="switch" aria-checked="${S.auto}"><i></i><span><b>Ikut lokasi saya</b>GPS berfungsi tanpa internet. Waktu dan kiblat dikira dalam telefon.</span></button>${GT[gps] ? `<p class="st">${GT[gps]}</p>` : ""}${gps === "mati" ? '<button class="tpi" data-z="gps">Buka tetapan lokasi</button>' : ""}
+ <button class="nt" data-a="auto" role="switch" aria-checked="${S.auto}"><i></i><span><b>Ikut lokasi saya</b>GPS berfungsi tanpa internet. Waktu dan kiblat dikira dalam telefon.</span></button>${GT[gps] ? `<p class="st">${GT[gps]}</p>` : ""}${gps === "mati" ? '<button class="tpi" data-z="gps">Buka tetapan lokasi</button>' : ""}${S.auto ? `<div data-n>${!(NAT == null ? void 0 : NAT.latar) ? WEB ? `<p class="kcl">${L2("Zon dan waktu bertukar sendiri selagi aplikasi terbuka, dan sebaik aplikasi dibuka semula. iPhone tidak membenarkannya ketika aplikasi ditutup.", "Zone and times change by themselves while the app is open, and as soon as you reopen it. iPhone does not allow this while the app is closed.")}</p>` : "" : NAT.latar() === "1" ? `<p class="kcl">${L2("Zon, azan dan widget bertukar sendiri mengikut perjalanan tuan, walaupun aplikasi ditutup.", "Zone, adhan and widget follow your journey by themselves, even while the app is closed.")}</p>` : NAT.latar() === "0" ? `<p class="st">${L2("Sekarang, lokasi hanya dikemas kini semasa aplikasi terbuka. Pilih «Benarkan sepanjang masa» supaya azan dan widget turut bertukar ketika aplikasi ditutup.", "Location now updates only while the app is open. Choose “Allow all the time” so the adhan and widget also change while the app is closed.")}</p><button class="tpi" data-z="latar">${L2("Hidupkan ketika aplikasi ditutup", "Turn on while the app is closed")}</button>` : ""}</div>` : ""}<button class="tpi" data-a="segar" data-n>${L2("Segarkan sekarang", "Refresh now")}</button>
  <label class="lb" for="cr">Atau cari bandar</label><input id="cr" type="search" autocomplete="off" placeholder="Nama bandar atau daerah" value="${esc(cari)}"><div id="hs">${hasilCari2()}</div></div>
  <div class="kad"><b>Sumber waktu: ${tp[0]}</b><p>${esc(k.p)}${s.z ? ", zon " + s.z + " (" + esc(JK.z[s.z][3]) + ")" : ""}.</p><p>${tp[1]} Internet tidak diperlukan.</p>${nt}${oz}</div>
  <div class="kad"><b>Reka bentuk</b><div class="rk">${REKA.map(([k2, n]) => `<button data-r="${k2}" aria-pressed="${S.reka === k2}"><img src="${k2}-k.webp" alt=""><span>${n}</span></button>`).join("")}</div></div>
@@ -508,13 +528,15 @@ var _a;
     return `<div class="lap" data-n>${kepala(L1(b.t))}${b.x ? `<p class="kcl">${L1(b.x)}</p>` : ""}${semuaKad2().filter((r) => r.b.id === bab).map((r) => kadR(r)).join("")}${NASIHAT()}</div>`;
   }, jadualkan2 = function() {
     if (!NAT) return "";
-    const L = S.lok, t0 = Date.now(), b = bahagian2(t0, L.tz), E = [], WD = [], nl = L.n.replace(/[|\n]/g, " ");
+    lapor();
+    JD = [S.lok.la, S.lok.lo];
+    const L = S.lok, t0 = Date.now(), tM = t0 - (WEB ? 0 : 5 * Mn), b = bahagian2(t0, L.tz), E = [], WD = [], nl = L.n.replace(/[|\n]/g, " ");
     for (let i = 0; i < 400; i++) {
       const d = new Date(Date.UTC(b.year, b.month - 1, b.day + i)), h = hari2(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
       WD.push(d.toISOString().slice(0, 10) + "|" + SOLAT.map((n) => Math.round(h[n] / Mn)).join(","));
       for (const n of SOLAT) {
         const t = h[n], x = tr(jam(t) + " " + petang(t));
-        if (S.mod[n] !== "tutup" && t > t0) E.push([t, "M", NAMA[n], S.mod[n], 0, x, nl]);
+        if (S.mod[n] !== "tutup" && t > tM) E.push([t, "M", NAMA[n], S.mod[n], 0, x, nl]);
         const w = S.awal[n];
         if (w && t - w * Mn > t0) E.push([t - w * Mn + 700, "S", NAMA[n], "awal", w, x, nl]);
       }
@@ -684,15 +706,36 @@ var _a;
       if (p < 1) an = requestAnimationFrame(f);
     };
     an = requestAnimationFrame(f);
+  }, lukisL2 = function() {
+    if (menaip()) {
+      tnd = true;
+      H = hitung2();
+      return;
+    }
+    lukis2(1);
+  }, pil2 = function(t, x) {
+    PL.innerHTML = "<b></b><span></span>";
+    PL.firstChild.textContent = t;
+    PL.lastChild.textContent = x || "";
+    PL.hidden = false;
+    clearTimeout(plT);
+    plT = setTimeout(() => PL.hidden = true, x ? 5e3 : 3200);
+  }, muatSemula2 = function() {
+    try {
+      sessionStorage.setItem("sgr", JSON.stringify({ skrin, bab, cariP, kmod, tpK, t: Date.now() }));
+    } catch {
+    }
+    location.reload();
   };
-  var gunaNilai = gunaNilai2, bahagian = bahagian2, kini = kini2, dalam = dalam2, daerah = daerah2, zon = zon2, sumber = sumber2, hari = hari2, hijri = hijri2, hitung = hitung2, negara = negara2, kenal = kenal2, skBulan = skBulan2, bulatan = bulatan2, petaDunia = petaDunia2, keadaan = keadaan2, skKiblat = skKiblat2, dailGerak = dailGerak2, pasangPeta = pasangPeta2, skBeri = skBeri2, hasilCari = hasilCari2, skQuran = skQuran2, qPantau = qPantau2, skAduan = skAduan2, skTetap = skTetap2, jarakM = jarakM2, arahKe = arahKe2, tukarOSM = tukarOSM2, stLangsung = stLangsung2, brsTempat = brsTempat2, skTempat = skTempat2, pasangTempat = pasangTempat2, anakPanah = anakPanah2, jawabSC = jawabSC2, muatFA = muatFA2, semuaKad = semuaKad2, cariKad = cariKad2, isiKad = isiKad2, hasilP = hasilP2, skPanduan = skPanduan2, jadualkan = jadualkan2, bukaKel = bukaKel2, tutupKel = tutupKel2, mulaKel = mulaKel2, detik = detik2, tepi = tepi2, saiz = saiz2, lukis = lukis2, minta = minta2, putar = putar2;
+  var gunaNilai = gunaNilai2, bahagian = bahagian2, kini = kini2, dalam = dalam2, daerah = daerah2, zon = zon2, sumber = sumber2, hari = hari2, hijri = hijri2, hitung = hitung2, negara = negara2, kenal = kenal2, pindah = pindah2, ambilLatar = ambilLatar2, skBulan = skBulan2, bulatan = bulatan2, petaDunia = petaDunia2, keadaan = keadaan2, skKiblat = skKiblat2, dailGerak = dailGerak2, pasangPeta = pasangPeta2, skBeri = skBeri2, hasilCari = hasilCari2, skQuran = skQuran2, qPantau = qPantau2, skAduan = skAduan2, skTetap = skTetap2, jarakM = jarakM2, arahKe = arahKe2, tukarOSM = tukarOSM2, stLangsung = stLangsung2, brsTempat = brsTempat2, skTempat = skTempat2, pasangTempat = pasangTempat2, anakPanah = anakPanah2, jawabSC = jawabSC2, muatFA = muatFA2, semuaKad = semuaKad2, cariKad = cariKad2, isiKad = isiKad2, hasilP = hasilP2, skPanduan = skPanduan2, jadualkan = jadualkan2, bukaKel = bukaKel2, tutupKel = tutupKel2, mulaKel = mulaKel2, detik = detik2, tepi = tepi2, saiz = saiz2, lukis = lukis2, minta = minta2, putar = putar2, lukisL = lukisL2, pil = pil2, muatSemula = muatSemula2;
   const $ = (s, e = document) => e.querySelector(s), esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";"), Mn = 6e4, Hr = 36e5, A = $("#app"), NAT = window.Asli || null, WEB = !!(NAT && NAT.web);
   const { kira, kiblat, posisi, bulan, saatKiblat, deklinasi, muatWMM } = Enjin;
   let JK, ZP, BD, DN, NG_;
   const ASAL = { v: 1, reka: "kubah", auto: true, lok: { n: "Kota Bharu", k: "MY", la: 6.125, lo: 102.238, tz: "Asia/Kuala_Lumpur" }, mod: { subuh: "azan", syuruk: "tutup", zuhur: "azan", asar: "azan", maghrib: "azan", isyak: "azan" }, awal: { subuh: 10, syuruk: 0, zuhur: 0, asar: 0, maghrib: 10, isyak: 0 }, ubah: {}, asar: 1, az: { biasa: "asal", subuh: "asal" }, nmf: {}, paksa: false, kuat: 1, siap: false, lt: 0, bhs: "" };
+  const LTR = !!window.__latar;
   let S = structuredClone(ASAL);
   try {
-    const s = JSON.parse(localStorage.getItem("waktu"));
+    const s = JSON.parse(LTR ? NAT.nilai() : localStorage.getItem("waktu"));
     if (s) S = { ...S, ...s, mod: { ...S.mod, ...s.mod }, awal: { ...S.awal, ...s.awal }, az: { ...S.az, ...s.az } };
   } catch {
   }
@@ -700,6 +743,7 @@ var _a;
   BHS = S.bhs;
   const simpan = () => {
     var _a2;
+    if (LTR) return;
     try {
       localStorage.setItem("waktu", JSON.stringify(S));
     } catch {
@@ -727,6 +771,13 @@ var _a;
     return h >= 19 ? "mlm" : h >= 12 ? "ptg" : "pg";
   };
   const M0 = Date.UTC(2026, 11, 1);
+  const kataTempat = () => {
+    const L = S.lok, z = sumber2().z;
+    return L2("Kini di ", "Now in ") + L.n + (z ? L2(", zon ", ", zone ") + z : L.k !== "MY" ? ", " + negaraN(L.k) : "");
+  };
+  const lapor = () => {
+    if ((NAT == null ? void 0 : NAT.tempat) && !LTR) NAT.tempat(!!(S.auto && S.siap), S.lok.la, S.lok.lo, JSON.stringify(S));
+  };
   const I = {
     tetap: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.600M12 18.400V21M3 12h2.600M18.4 12H21M5.6 5.600l1.9 1.900M16.5 16.500l1.9 1.900M18.4 5.600l-1.9 1.900M7.5 16.500l-1.9 1.9"/>',
     tutup: '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
@@ -853,7 +904,7 @@ var _a;
  <div class="kad"><b>${L2("Apa yang baharu dalam versi ini", "What is new in this version")}</b><ul>${(BHS === "en" && VERSI.en || VERSI.baharu || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
   const skHak = () => `<div class="lap">${atas(L2("Hak cipta", "Copyright")).replace("<button", "<button data-n").replace("<h2", "<h2 data-n")}<div class="kad" data-n><b>© 2026 Pelita Muslim</b><p>${L2("Hak cipta terpelihara. Reka bentuk aplikasi, kod, ikon dan teks panduan tidak boleh disalin, diubah, diterbitkan semula atau dijual tanpa izin bertulis pemiliknya.", "All rights reserved. The app design, code, icons and guide text may not be copied, altered, republished or sold without the owner's written permission.")}</p><p>${L2("Nota panduan disusun daripada al-Suhub al-Hami'ah, susunan pemilik yang sama.", "The guide notes are drawn from al-Suhub al-Hami'ah, compiled by the same owner.")}</p></div>
  <div class="kad"><b data-n>${L2("Karya dan data pihak lain", "Works and data of others")}</b><p class="kcl" data-n>${L2("Hak cipta di atas tidak meliputi bahan berikut. Setiap satunya kekal hak pemiliknya dan digunakan mengikut lesennya.", "The notice above does not cover the following. Each remains the right of its owner and is used under its own licence.")}</p><p class="kcl">Data: JAKIM e-Solat; sempadan zon mptwaktusolat; bandar GeoNames (CC BY 4.0); sempadan negara Natural Earth; medan magnet WMM2025 (NOAA/NCEI); masjid, surau dan makanan halal © penyumbang OpenStreetMap (ODbL) serta Overture Maps Foundation (CDLA-Permissive 2.0, Apache 2.0); peta dalam talian © penyumbang OpenStreetMap. Fon El Messiri, Aref Ruqaa, Marcellus dan Amiri (OFL). Leaflet (BSD-2). Rakaman azan: <span data-n>${L2("Fouad Adan (azan biasa dan Subuh), domain awam, Internet Archive, disunting supaya takbir pembukaannya lengkap; “Muezzin in Aswan” oleh kevp888, freesound.org/s/885000, CC BY 4.0, dipotong dan dilaras kelantangannya.", "Fouad Adan (regular and Fajr), public domain, Internet Archive, edited so that the opening takbirs are complete; “Muezzin in Aswan” by kevp888, freesound.org/s/885000, CC BY 4.0, trimmed and levelled.")}</span></p><p class="kcl" data-n>${L2("Al-Quran: fon halaman mushaf, rakaman bacaan Syeikh Mahmud Khalil al-Husari dan tafsir Nurul Ihsan kekal hak pemilik masing-masing. Petikan kitab ulama dinyatakan sumbernya pada setiap kad.", "Quran: the mushaf page fonts, the recordings of Shaykh Mahmud Khalil al-Husari and the Nurul Ihsan commentary remain the right of their owners. Quotations from scholars' books are credited on each card.")}</p></div></div>`;
-  const skPrivasi = () => `<div class="lap" data-n>${atas(L2("Privasi", "Privacy"))}<div class="kad"><b>${L2("Tanpa akaun", "Without an account")}</b><p>${L2("Tetapan disimpan dalam peranti sahaja. Waktu solat dan kiblat dikira dalam peranti; lokasi tepat tidak dihantar kepada kami.", "Settings stay on the device. Prayer times and qibla are worked out on the device; your exact location is not sent to us.")}</p><p>${L2("Untuk mengesan masjid dan makanan halal terkini, kedudukan anggaran dihantar kepada OpenStreetMap. Ini boleh ditutup di bahagian Tempat.", "To find current mosques and halal food, an approximate position is sent to OpenStreetMap. You can turn this off under Places.")}</p></div>
+  const skPrivasi = () => `<div class="lap" data-n>${atas(L2("Privasi", "Privacy"))}<div class="kad"><b>${L2("Tanpa akaun", "Without an account")}</b><p>${L2("Tetapan disimpan dalam peranti sahaja. Waktu solat dan kiblat dikira dalam peranti; lokasi tepat tidak dihantar kepada kami. Jika tuan membenarkan lokasi sepanjang masa, telefon menyemak sendiri sama ada tuan sudah berpindah supaya azan mengikut zon yang betul; semakan itu juga kekal dalam telefon.", "Settings stay on the device. Prayer times and qibla are worked out on the device; your exact location is not sent to us. If you allow location all the time, the phone itself checks whether you have moved so the adhan follows the right zone; that check also stays on the phone.")}</p><p>${L2("Untuk mengesan masjid dan makanan halal terkini, kedudukan anggaran dihantar kepada OpenStreetMap. Ini boleh ditutup di bahagian Tempat.", "To find current mosques and halal food, an approximate position is sent to OpenStreetMap. You can turn this off under Places.")}</p></div>
  <div class="kad"><b>${L2("Jika tuan log masuk dengan Google", "If you sign in with Google")}</b><p>${L2("Google memberikan nama, e-mel dan gambar profil. Kata laluan tuan tidak pernah sampai kepada aplikasi ini.", "Google provides your name, email and profile picture. Your password never reaches this app.")}</p><p>${L2("Yang disimpan dalam akaun: reka bentuk, bahasa, bandar pilihan, pilihan azan dan peringatan, pelarasan waktu, serta simpanan bacaan al-Quran. Kedudukan GPS tidak disimpan.", "Kept in the account: design, language, chosen city, adhan and reminder choices, time adjustments and saved Quran readings. Your GPS position is not kept.")}</p><p>${L2("Data disimpan melalui Google Firebase dan dikongsi dengan aplikasi Mushaf Waqaf dalam akaun yang sama. Pembangun mempunyai akses teknikal, tetapi data tidak dijual, tidak dikongsi dan tidak digunakan untuk iklan. Untuk memadamnya, tekan Padam data akaun di Tetapan.", "It is stored with Google Firebase and shared with the Mushaf Waqaf app under the same account. The developer has technical access, but the data is not sold, shared or used for advertising. To delete it, tap Delete account data in Settings.")}</p></div>
  <div class="kad"><b>${L2("Jika tuan menghantar aduan", "If you send a report")}</b><p>${L2("Yang dihantar: teks aduan, telefon atau e-mel jika tuan mengisinya, versi aplikasi, jenis peranti dan bahasa. Semuanya disulitkan sebelum dihantar melalui Google Firebase atau perkhidmatan ntfy, dan hanya pembangun dapat membacanya.", "What is sent: your text, your phone or email if you give it, the app version, device type and language. It is all encrypted before passing through Google Firebase or the ntfy service, and only the developer can read it.")}</p></div></div>`;
   const L2 = (m, e) => BHS === "en" ? e : m, JT = () => [L2("Masjid", "Mosque"), L2("Surau / musolla", "Prayer room"), L2("Makanan halal", "Halal food"), L2("Kedai halal", "Halal shop")];
@@ -952,12 +1003,12 @@ var _a;
     tpNet = "cari";
     if (skrin === "tempat") lukis2(1);
     let R = null, penuh = false, r = 6e3;
-    const PL = ["overpass-api.de", "overpass.private.coffee", "overpass.kumi.systems"], tanya = async (r2) => {
+    const PL2 = ["overpass-api.de", "overpass.private.coffee", "overpass.kumi.systems"], tanya = async (r2) => {
       const L = `(around:${r2},${la},${lo})`, q = `[out:json][timeout:25];(nwr["amenity"="place_of_worship"]["religion"="muslim"]${L};nwr["amenity"="prayer_room"]${L};nwr["diet:halal"~"yes|only"]${L};nwr["cuisine"~"halal"]${L};nwr["amenity"~"^(restaurant|fast_food|cafe|food_court)$"]["name"~"halal|حلال",i]${L};);out center tags 1200;`;
-      for (const s of PL) {
+      for (const s of PL2) {
         const d = await ambil("https://" + s + "/api/interpreter?data=" + encodeURIComponent(q), 27e3);
         if (d && !d.remark && d.elements) {
-          PL.sort((x, y) => (y === s) - (x === s));
+          PL2.sort((x, y) => (y === s) - (x === s));
           return d.elements;
         }
       }
@@ -1077,19 +1128,30 @@ var _a;
     $("#mp").innerHTML = temaK() ? menuT() : menuU();
   };
   const mula = () => `<div class="mula"><div class="kad"><div class="tri dua"><button data-g="ms" aria-pressed="${BHS === "ms"}">Melayu</button><button data-g="en" aria-pressed="${BHS === "en"}">English</button></div><h2>Selamat datang</h2><p>Aplikasi ini memerlukan dua kebenaran untuk berfungsi dengan baik.</p><p><b>Lokasi</b> untuk mengira waktu dan arah kiblat di mana sahaja tuan berada. GPS tidak memerlukan internet. Waktu dan kiblat dikira dalam telefon. Untuk mengesan masjid dan makanan halal terkini, kedudukan anggaran dihantar kepada OpenStreetMap; ini boleh ditutup.</p><p><b>Pemberitahuan</b> untuk azan dan peringatan.</p><button class="utama" data-a="mula">Teruskan</button><button class="tpi" data-a="mulas">Pilih bandar sendiri</button></div></div>`;
-  let hantarLepas = "", widLepas = "";
-  if (WEB) setTimeout(() => {
+  let hantarLepas = "", widLepas = "", JD = null;
+  if (WEB && !LTR) setTimeout(() => {
     const k = kalH();
     if (!k || k - Date.now() > 5 * 864e5 || !window.kemas || sessionStorage.getItem("kalT")) return;
     sessionStorage.setItem("kalT", "1");
     kemas.beri(L2("Waktu solat dalam Kalendar hampir habis", "Prayer times in Calendar are running out"), L2("Tambah 60 hari lagi supaya widget dan peringatan diteruskan.", "Add 60 more days to keep the widget and reminders going."), [[L2("Tambah", "Add"), () => pergi("widget")], [L2("Nanti", "Later")]]);
   }, 9e3);
-  if (!WEB) setTimeout(() => {
+  if (!WEB && !LTR) setTimeout(() => {
     if (!NAT || !S.siap || !window.kemas || izin()[0] || Date.now() - (+localStorage.getItem("izT") || 0) < 3 * 864e5) return;
     if (document.querySelector("#kms:not([hidden]),#kel")) return;
     localStorage.setItem("izT", Date.now());
     kemas.beri(L2("Pemberitahuan dimatikan", "Notifications are off"), L2("Hidupkan supaya azan dan makluman versi baharu sampai kepada tuan.", "Turn them on to receive the adhan and new version alerts."), [[L2("Hidupkan", "Turn on"), () => NAT.minta("notis")], [L2("Nanti", "Later")]]);
   }, 8e3);
+  if (!WEB && !LTR) setTimeout(function f() {
+    if (!(NAT == null ? void 0 : NAT.latar) || !S.siap || !S.auto || NAT.latar() !== "0" || !window.kemas) return;
+    const [n, t] = (localStorage.getItem("ltT") || "0 0").split(" ").map(Number);
+    if (n > 2 || Date.now() - t < 7 * 864e5) return;
+    if (document.querySelector("#kms:not([hidden]),#kel,.mula")) {
+      setTimeout(f, 5e3);
+      return;
+    }
+    localStorage.setItem("ltT", n + 1 + " " + Date.now());
+    kemas.beri(L2("Waktu solat ikut perjalanan tuan", "Prayer times that travel with you"), L2("Supaya azan dan widget bertukar zon sendiri walaupun aplikasi ditutup, pilih «Benarkan sepanjang masa» pada skrin lokasi. Lokasi dikira dalam telefon sahaja.", "To let the adhan and widget change zone by themselves while the app is closed, choose “Allow all the time” on the location screen. Location is worked out on the phone only."), [[L2("Benarkan", "Allow"), () => NAT.minta("latar")], [L2("Nanti", "Later")]]);
+  }, 11e3);
   let tj;
   const jadualKemudian = () => {
     clearTimeout(tj);
@@ -1242,11 +1304,13 @@ var _a;
       if (sen.giro == null) putar2(z);
       const l = $(".lap", A);
       l.scrollTo({ top: 0 });
-    } else if (d.a === "auto") {
+    } else if (d.a === "segar") segarkan();
+    else if (d.a === "auto") {
       S.auto = !S.auto;
       gps = "";
       simpan();
       if (S.auto) minta2();
+      lapor();
       lukis2(1);
     } else if (d.a === "paksa") {
       S.paksa = !S.paksa;
@@ -1376,6 +1440,150 @@ var _a;
     });
     addEventListener("pointerup", () => sr = null);
   }
+  let tnd = false;
+  const menaip = () => {
+    const e = document.activeElement;
+    return !!e && A.contains(e) && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName) && e.type !== "checkbox";
+  };
+  A.addEventListener("focusout", () => setTimeout(() => {
+    if (tnd && !menaip()) {
+      tnd = false;
+      lukis2(1);
+    }
+  }, 250));
+  const PL = document.createElement("div"), RD = document.createElement("div");
+  let plT;
+  if (!LTR) {
+    PL.id = "pil";
+    PL.hidden = true;
+    PL.setAttribute("role", "status");
+    RD.id = "rda";
+    RD.setAttribute("aria-hidden", "true");
+    RD.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.500 3.500v4.200h-4.200"/></svg>';
+    document.body.append(PL, RD);
+  }
+  let sgK = false, sgL = null, ralatN = 0;
+  if (!LTR) {
+    addEventListener("error", (e) => {
+      if (e.message && !/ResizeObserver/.test(e.message)) ralatN++;
+    });
+    addEventListener("unhandledrejection", (e) => {
+      if (e.reason instanceof ReferenceError || e.reason instanceof TypeError && !/fetch|network|load/i.test(e.reason.message)) ralatN++;
+    });
+  }
+  const tunggu = (ms) => new Promise((f) => setTimeout(f, ms)), rd = (y, k) => {
+    RD.style.transform = `translate(-50%,${y}px) rotate(${y * 3}deg)`;
+    RD.style.opacity = Math.min(1, y / 46);
+    RD.className = k || "";
+  };
+  async function segarkan() {
+    var _a2, _b, _c, _d;
+    if (sgK) return;
+    sgK = true;
+    rd(76, "pus");
+    (_a2 = NAT == null ? void 0 : NAT.getar) == null ? void 0 : _a2.call(NAT, 15);
+    const t0 = Date.now();
+    try {
+      if (ralatN) {
+        await tunggu(350);
+        muatSemula2();
+        return;
+      }
+      await tunggu(60);
+      let ada2 = null;
+      const L0 = S.lt;
+      ambilLatar2();
+      sen.arah = sen.giro = null;
+      hantarLepas = widLepas = "";
+      H = hitung2();
+      jadualkan2();
+      if (S.siap && S.auto) {
+        const p = new Promise((f) => {
+          sgL = () => {
+            sgL = null;
+            f(1);
+          };
+        });
+        minta2();
+        ada2 = await Promise.race([p, tunggu(9e3)]);
+        sgL = null;
+      }
+      kesan(skrin === "tempat");
+      (_b = window.kemas) == null ? void 0 : _b.semak();
+      (_d = (_c = window.Akaun) == null ? void 0 : _c.segerak) == null ? void 0 : _d.call(_c);
+      lukisL2();
+      await tunggu(Math.max(0, 700 - (Date.now() - t0)));
+      const b = S.auto && S.lt > L0 && ada2 && !gps;
+      pil2(b || !S.auto ? L2("Sudah disegarkan", "Refreshed") : L2("Disegarkan, tetapi lokasi belum dapat dibaca", "Refreshed, but the location could not be read"), b || !S.auto ? kataTempat() + " · " + tr(jam(kini2()) + " " + petang(kini2())) : tr(GT[gps] || GT.gagal));
+    } catch (e) {
+      console.error(e);
+      muatSemula2();
+      return;
+    } finally {
+      sgK = false;
+      rd(0);
+    }
+  }
+  if (!LTR) {
+    let gerak2 = function(e) {
+      if (!st) return;
+      const y = e.touches[0].clientY - y0, x = Math.abs(e.touches[0].clientX - x0);
+      if (e.touches.length > 1) {
+        batal();
+        return;
+      }
+      if (st === 1) {
+        if (y < -3 || x > Math.max(8, y)) {
+          st = 0;
+          return;
+        }
+        if (y < 5) return;
+        const l = $(".lap", A);
+        if (l && l.scrollTop > 0) {
+          st = 0;
+          return;
+        }
+        st = 2;
+      }
+      if (e.cancelable) e.preventDefault();
+      d = Math.max(0, Math.min(104, (y - 5) * 0.5));
+      rd(d, d >= 62 ? "sdia" : "");
+    }, lepas2 = function() {
+      if (st === 2 && d >= 62) {
+        st = 0;
+        segarkan();
+      } else batal();
+    };
+    var gerak = gerak2, lepas = lepas2;
+    let y0 = 0, x0 = 0, st = 0, d = 0, sas = null;
+    const batal = () => {
+      if (st === 2 && !sgK) {
+        RD.className = "lps";
+        rd(0, "lps");
+      }
+      st = 0;
+      d = 0;
+    };
+    A.addEventListener("touchstart", (e) => {
+      st = 0;
+      d = 0;
+      if (e.touches.length !== 1 || sgK || !H || menaip() || e.target.closest("#dail,#lp,#tpp,.leaflet-container,input[type=range],textarea,select,.mula")) return;
+      const l = e.target.closest(".lap") || $(".lap", A);
+      if (l && l.scrollTop > 0) return;
+      y0 = e.touches[0].clientY;
+      x0 = e.touches[0].clientX;
+      st = 1;
+      if (sas) {
+        sas.removeEventListener("touchmove", gerak2);
+        sas.removeEventListener("touchend", lepas2);
+        sas.removeEventListener("touchcancel", batal);
+      }
+      sas = e.target;
+      sas.addEventListener("touchmove", gerak2, { passive: false });
+      sas.addEventListener("touchend", lepas2);
+      sas.addEventListener("touchcancel", batal);
+    }, { passive: true });
+  }
   const lic = (a, b, k) => a == null ? b : (a + ((b - a + 540) % 360 - 180) * k + 360) % 360;
   window.asli = {
     inset() {
@@ -1411,6 +1619,7 @@ var _a;
       sen.tepat = a;
     },
     gps(k) {
+      if (k !== "cari" && sgL) sgL();
       if (k === "tamat") {
         if (gps === "cari") gps = S.lt && Date.now() - S.lt < 12e4 ? "" : "gagal";
       } else gps = k;
@@ -1419,26 +1628,26 @@ var _a;
     },
     lokasi(la, lo, ac, baru, palsu) {
       if (!S.auto || !JK) return;
-      const L = S.lok, j = Math.hypot(la - L.la, (lo - L.lo) * Math.cos(la * Math.PI / 180)) * 111.2;
+      const L = S.lok, m = jarakM2(L.la, L.lo, la, lo);
       S.lt = Date.now();
       const psl = sen.pos;
-      sen.pos = [la, lo];
       if (baru) gps = "";
-      if (j > 0.15 || !L.auto) {
-        const N = kenal2(la, lo);
-        N.auto = 1;
-        const beza = N.k !== L.k;
-        S.lok = N;
-        if (beza) S.ubah = {};
-        lang0 = null;
+      if (L.auto && (m < 150 || m < ac)) {
+        sen.pos = ac < 500 || !psl ? [la, lo] : psl;
         simpan();
-        lukis2(1);
-        jadualKemudian();
+        if (skrin === "tetap" && baru) lukisL2();
+        else if (skrin === "tempat" && (!psl || jarakM2(psl[0], psl[1], la, lo) > 60)) lukisL2();
       } else {
+        sen.pos = [la, lo];
+        const r = pindah2(la, lo);
+        if (m > 2e4) lang0 = null;
         simpan();
-        if (skrin === "tetap" && baru) lukis2(1);
-        else if (skrin === "tempat" && (!psl || jarakM2(psl[0], psl[1], la, lo) > 60)) lukis2(1);
+        lapor();
+        if (r.neg || r.zon || r.nama || !r.dulu || !JD || S.lok.k !== "MY" && jarakM2(JD[0], JD[1], la, lo) > 1e3) jadualKemudian();
+        if (/^(utama|bulan|tetap|tempat)$/.test(skrin) || skrin === "kiblat" && (kmod !== "peta" || m > 500)) lukisL2();
+        if (r.dulu && S.siap && (r.nama || r.zon || r.neg) && !sgK) pil2(kataTempat(), r.zon || r.neg ? L2("Waktu solat dan kiblat sudah dikemas kini.", "Prayer times and qibla are updated.") : "");
       }
+      if (baru && sgL) sgL();
       if (S.siap) kesan();
       if (!izin()[0] && !S.tn) {
         S.tn = 1;
@@ -1449,6 +1658,7 @@ var _a;
     sambung() {
       var _a2, _b;
       if (!JK) return;
+      ambilLatar2();
       (_a2 = window.Akaun) == null ? void 0 : _a2.tiket();
       (_b = window.Akaun) == null ? void 0 : _b.ambil();
       H = hitung2();
@@ -1512,13 +1722,31 @@ var _a;
       return [k, Q, B];
     });
     muatWMM(d);
+    if (LTR) {
+      const [la, lo, t] = NAT.titik().split(",").map(Number), r = pindah2(la, lo);
+      S.lt = t;
+      jadualkan2();
+      NAT.siap(JSON.stringify({ lok: S.lok, ubah: S.ubah, t, kata: r.zon || r.neg ? kataTempat() : "", huraian: L2("Azan, waktu solat dan widget sudah mengikut tempat ini.", "The adhan, prayer times and widget now follow this place.") }));
+      return;
+    }
     NAT == null ? void 0 : NAT.set("bahasa", BHS);
+    ambilLatar2();
+    let smb = null;
+    try {
+      smb = JSON.parse(sessionStorage.getItem("sgr"));
+      sessionStorage.removeItem("sgr");
+    } catch {
+    }
+    if (smb && Date.now() - smb.t < 15e3) ({ skrin, bab, cariP, kmod, tpK } = smb);
+    else smb = null;
     if (S.siap && /^#(akaun|aduan)$/.test(location.hash)) {
       skrin = location.hash === "#aduan" ? "aduan" : "tetap";
       history.replaceState(null, "", location.pathname);
     }
     lukis2();
-    mulaKel2();
+    if (smb) {
+      pil2(L2("Sudah disegarkan", "Refreshed"), kataTempat());
+    } else mulaKel2();
     window.__buka = (k) => {
       skrin = k;
       lukis2();
@@ -1534,14 +1762,14 @@ var _a;
     setInterval(detik2, 1e3);
     setInterval(() => {
       if (document.hidden || skrin !== "tempat") return;
-      if (S.auto) minta2();
+      if (S.auto && Date.now() - S.lt > 2 * Mn) minta2();
       kesan();
     }, 45e3);
     setInterval(() => {
       if (skrin === "utama") lukis2();
     }, 6e4);
     if (S.siap && S.auto && Date.now() - S.lt > 10 * Mn) minta2();
-    window.__ws = { S: () => S, set(o) {
+    window.__ws = { segarkan, muatSemula: muatSemula2, ralat: () => ralatN, S: () => S, set(o) {
       if ("sim" in o) sim = o.sim;
       if (o.skrin) skrin = o.skrin;
       if ("hala" in o) hala = o.hala;
@@ -1556,7 +1784,8 @@ var _a;
       lukis2();
     }, TINGGAL };
   }).catch((e) => {
-    A.innerHTML = '<p style="padding:80px 30px;color:#fff">Data tidak dapat dibuka. Sila pasang semula aplikasi.</p>';
+    if (LTR) return;
+    A.innerHTML = '<div style="padding:80px 30px;color:#fff"><p>Data tidak dapat dibuka. Cuba lagi; jika masih gagal, pasang semula aplikasi.</p><button style="min-height:50px;padding:0 26px;border:0;border-radius:25px;font:700 17px sans-serif" onclick="location.reload()">Cuba lagi</button></div>';
     console.error(e);
   });
 }
