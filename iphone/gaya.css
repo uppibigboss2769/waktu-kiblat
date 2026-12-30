@@ -1947,5 +1947,17 @@ input[type=range] {
   display: block;
   margin-top: 8px;
 }
+.wdg img {
+  display: block;
+  border-radius: 18px;
+  margin: 2px auto 12px;
+  max-width: 100%;
+}
+.wdg img.kecil {
+  width: 150px;
+}
+.wdg img.lebar {
+  width: 320px;
+}
 
 /* iPhone: kawasan di bawah aplikasi mengikut warna reka bentuk, bukan biru */html,body{background:#f1e3c8}html:has(.app.cahaya),html:has(.app.cahaya) body{background:#f3dcc0}html:has(.app.fanus),html:has(.app.fanus) body{background:#141623}

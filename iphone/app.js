@@ -323,7 +323,7 @@ var _a;
  <div class="kad"><b>Reka bentuk</b><div class="rk">${REKA.map(([k2, n]) => `<button data-r="${k2}" aria-pressed="${S.reka === k2}"><img src="${k2}-k.webp" alt=""><span>${n}</span></button>`).join("")}</div></div>
  <div class="kad"><b>Waktu Asar</b><div class="tri dua"><button data-h="1" aria-pressed="${S.asar === 1}">Bayang 1 kali (Syafi‘i, Maliki, Hanbali)</button><button data-h="2" aria-pressed="${S.asar === 2}">Bayang 2 kali (Hanafi)</button></div></div>
  <div class="kad"><b>Pelarasan manual</b>${SOLAT.map((n) => `<div class="ats kc"><span>${NAMA[n]}</span><span class="tb"><button data-u="${n},-1" aria-label="Kurang satu minit ${NAMA[n]}">−</button><output>${(S.ubah[n] || 0) > 0 ? "+" : ""}${S.ubah[n] || 0} min</output><button data-u="${n},1" aria-label="Tambah satu minit ${NAMA[n]}">+</button></span></div>`).join("")}</div>
- <div class="kad"><b><span data-n>Pelita Muslim ${VERSI.v}</span></b><p class="kcl"><span data-n>${L2("Panduan harian seorang Muslim", "The Muslim’s Lamp: your daily guide")}</span></p><button class="nt" data-a="kels" role="switch" aria-checked="${S.kel !== false}"><i></i><span data-n><b>${L2("Tunjukkan kelebihan aplikasi", "Show what the app offers")}</b>${L2("Setiap kali aplikasi dibuka", "Every time the app opens")}</span></button><button class="tpi" data-a="kel" data-n>${L2("Lihat kelebihan sekarang", "See it now")}</button><button class="utama" data-a="versi">Semak versi baharu</button><p class="kcl" id="vst" data-n aria-live="polite"></p><button class="tpi" id="vno" data-a="vnotis" hidden>Beritahu saya tentang versi baharu</button></div>${baris("aduan", "aduan", L2("Aduan dan cadangan", "Report a problem or suggestion"), ((_a2 = window.Aduan) == null ? void 0 : _a2.baru()) ? L2("Ada jawapan baharu", "You have a new reply") : L2("Beritahu kami jika ada masalah pada aplikasi", "Tell us if something is not working"))}${baris("tentang", "info", L2("Tentang aplikasi", "About this app"), L2("Kegunaan, versi dan pembangun", "What it does, version and developer"))}${baris("hakcipta", "hak", L2("Hak cipta", "Copyright"), "© 2026 Pelita Muslim")}${baris("privasi", "sulit", L2("Privasi", "Privacy"), L2("Data yang disimpan dan dihantar", "What is stored and sent"))}</div>`;
+ <div class="kad"><b><span data-n>Pelita Muslim ${VERSI.v}</span></b><p class="kcl"><span data-n>${L2("Panduan harian seorang Muslim", "The Muslim’s Lamp: your daily guide")}</span></p><button class="nt" data-a="kels" role="switch" aria-checked="${S.kel !== false}"><i></i><span data-n><b>${L2("Tunjukkan kelebihan aplikasi", "Show what the app offers")}</b>${L2("Setiap kali aplikasi dibuka", "Every time the app opens")}</span></button><button class="tpi" data-a="kel" data-n>${L2("Lihat kelebihan sekarang", "See it now")}</button><button class="utama" data-a="versi">Semak versi baharu</button><p class="kcl" id="vst" data-n aria-live="polite"></p><button class="tpi" id="vno" data-a="vnotis" hidden>Beritahu saya tentang versi baharu</button></div>${baris("widget", "widget", "Widget", L2("Waktu solat terus pada skrin utama telefon", "Prayer times right on your home screen"))}${baris("aduan", "aduan", L2("Aduan dan cadangan", "Report a problem or suggestion"), ((_a2 = window.Aduan) == null ? void 0 : _a2.baru()) ? L2("Ada jawapan baharu", "You have a new reply") : L2("Beritahu kami jika ada masalah pada aplikasi", "Tell us if something is not working"))}${baris("tentang", "info", L2("Tentang aplikasi", "About this app"), L2("Kegunaan, versi dan pembangun", "What it does, version and developer"))}${baris("hakcipta", "hak", L2("Hak cipta", "Copyright"), "© 2026 Pelita Muslim")}${baris("privasi", "sulit", L2("Privasi", "Privacy"), L2("Data yang disimpan dan dihantar", "What is stored and sent"))}</div>`;
   }, jarakM2 = function(a, b, c, d) {
     const x = Math.sin((c - a) * R3 / 2), y = Math.sin((d - b) * R3 / 2);
     return 127420176e-1 * Math.asin(Math.min(1, Math.sqrt(x * x + Math.cos(a * R3) * Math.cos(c * R3) * y * y)));
@@ -508,9 +508,10 @@ var _a;
     return `<div class="lap" data-n>${kepala(L1(b.t))}${b.x ? `<p class="kcl">${L1(b.x)}</p>` : ""}${semuaKad2().filter((r) => r.b.id === bab).map((r) => kadR(r)).join("")}${NASIHAT()}</div>`;
   }, jadualkan2 = function() {
     if (!NAT) return "";
-    const L = S.lok, t0 = Date.now(), b = bahagian2(t0, L.tz), E = [], nl = L.n.replace(/[|\n]/g, " ");
+    const L = S.lok, t0 = Date.now(), b = bahagian2(t0, L.tz), E = [], WD = [], nl = L.n.replace(/[|\n]/g, " ");
     for (let i = 0; i < 400; i++) {
       const d = new Date(Date.UTC(b.year, b.month - 1, b.day + i)), h = hari2(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+      WD.push(d.toISOString().slice(0, 10) + "|" + SOLAT.map((n) => Math.round(h[n] / Mn)).join(","));
       for (const n of SOLAT) {
         const t = h[n], x = tr(jam(t) + " " + petang(t));
         if (S.mod[n] !== "tutup" && t > t0) E.push([t, "M", NAMA[n], S.mod[n], 0, x, nl]);
@@ -519,6 +520,16 @@ var _a;
       }
     }
     E.sort((a, b2) => a[0] - b2[0]);
+    if (NAT.widget) {
+      const w = [L.tz, nl, S.reka, BHS].join("|") + "\n" + WD.join("\n");
+      if (w !== widLepas) {
+        widLepas = w;
+        try {
+          NAT.widget(w);
+        } catch {
+        }
+      }
+    }
     const s = E.map((e) => e.join("|")).join("\n");
     if (s === hantarLepas) return "";
     hantarLepas = s;
@@ -622,7 +633,7 @@ var _a;
     A.innerHTML = skrin === "utama" && BTK ? luas() : skrin === "utama" ? `<div class="kabur" style="background-image:url(${S.reka}-k.webp)"></div><div class="pentas"><div class="cm">${["0 -1", "0 1"].map((c) => {
       const [x, y2] = c.split(" ");
       return `<img src="${S.reka}.webp" alt="" style="left:${x * 390}px;top:${y2 * 844}px;transform:scale(${+x ? -1 : 1},${+y2 ? -1 : 1})">`;
-    }).join("")}<img src="${S.reka}.webp" alt=""></div>${utama()}${tab()}</div>` : `<div class="latar"></div><div class="dalam">${skrin === "kiblat" ? skKiblat2() : skrin === "beri" ? skBeri2() : skrin === "quran" ? skQuran2() : skrin === "bulan" ? skBulan2() : skrin === "tempat" ? skTempat2() : skrin === "panduan" ? skPanduan2() : skrin === "aduan" ? skAduan2() : skrin === "tentang" ? skTentang() : skrin === "hakcipta" ? skHak() : skrin === "privasi" ? skPrivasi() : skTetap2()}${tab()}</div>`;
+    }).join("")}<img src="${S.reka}.webp" alt=""></div>${utama()}${tab()}</div>` : `<div class="latar"></div><div class="dalam">${skrin === "kiblat" ? skKiblat2() : skrin === "beri" ? skBeri2() : skrin === "quran" ? skQuran2() : skrin === "bulan" ? skBulan2() : skrin === "tempat" ? skTempat2() : skrin === "panduan" ? skPanduan2() : skrin === "aduan" ? skAduan2() : skrin === "widget" ? skWidget() : skrin === "tentang" ? skTentang() : skrin === "hakcipta" ? skHak() : skrin === "privasi" ? skPrivasi() : skTetap2()}${tab()}</div>`;
     {
       const l = $(".lap", A);
       if (l) {
@@ -725,9 +736,9 @@ var _a;
     getar: '<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 8v8M19.5 8v8M2 10v4M22 10v4"/>',
     senyap: '<path d="M6 16.500V11a6 6 0 0 1 9.5-4.900M18 11v5.500l1.5 2H8M10 21h4M4 4l16 17"/>'
   };
-  Object.assign(I, { aduan: '<path d="M4 5h16v11H10l-4.500 4v-4H4z"/><path d="M12 8v3.500M12 13.600v.1"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600v.1"/>', hak: '<circle cx="12" cy="12" r="9"/><path d="M15 9.400a4 4 0 1 0 0 5.200"/>', sulit: '<rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>' });
+  Object.assign(I, { widget: '<rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="16" height="7" rx="1.500"/>', aduan: '<path d="M4 5h16v11H10l-4.500 4v-4H4z"/><path d="M12 8v3.500M12 13.600v.1"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600v.1"/>', hak: '<circle cx="12" cy="12" r="9"/><path d="M15 9.400a4 4 0 1 0 0 5.200"/>', sulit: '<rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>' });
   const ik = (n, s = 22) => `<svg class="ik" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
-  const SUB = ["aduan", "tentang", "hakcipta", "privasi"], TB = [["utama", "Waktu", "utama"], ["kiblat", "Kiblat", "kiblat"], ["quran", "Al-Quran", "quran"], ["tempat", "Tempat", "tempat"], ["panduan", "Panduan agama", "buku"], ["tetap", "Tetapan", "tetap"]], tab = () => `<nav class="tab">${TB.map(([k, n, i]) => `<button data-s="${k}" ${skrin === k || k === "utama" && skrin === "bulan" || k === "tetap" && (skrin === "beri" || SUB.includes(skrin)) ? 'aria-current="page"' : ""}>${ik(i)}<span>${n}</span></button>`).join("")}</nav>`;
+  const SUB = ["widget", "aduan", "tentang", "hakcipta", "privasi"], TB = [["utama", "Waktu", "utama"], ["kiblat", "Kiblat", "kiblat"], ["quran", "Al-Quran", "quran"], ["tempat", "Tempat", "tempat"], ["panduan", "Panduan agama", "buku"], ["tetap", "Tetapan", "tetap"]], tab = () => `<nav class="tab">${TB.map(([k, n, i]) => `<button data-s="${k}" ${skrin === k || k === "utama" && skrin === "bulan" || k === "tetap" && (skrin === "beri" || SUB.includes(skrin)) ? 'aria-current="page"' : ""}>${ik(i)}<span>${n}</span></button>`).join("")}</nav>`;
   const senarai = (f) => SOLAT.map((n, j) => f(n, jam(H.h[n]), petang(H.h[n]), H.i === j || H.i < 0 && n === "isyak", j < H.i, S.mod[n])).join("");
   const KP = () => `<header><button data-s="tetap" class="lok">${ik("tempat", 18)}<span data-n>${esc(S.lok.n)}</span></button><button data-s="bulan" class="tk">${H.tarikh}<br>${H.hij}</button></header>`, BR = (n, j, p, k, l, m) => `<li class="${k ? "k" : ""}"><b>${NAMA[n]}</b>${ik(m, 17)}<span>${j}<i>${p}</i></span></li>`;
   const semasa = () => jam(kini2()) + "<i>" + tr(petang(kini2())) + "</i>", BSR = () => `<div class="besar"><b>Sekarang</b><strong data-j data-n>${semasa()}</strong><em><span>${NAMA[H.nx[0]]}</span> <span>${jam(H.nx[1])}</span></em><span data-b></span></div>`;
@@ -814,6 +825,25 @@ var _a;
     adK = adX = adC = "";
     l(ok ? L2("Terima kasih. Aduan sudah dihantar. Jawapan akan muncul di halaman ini.", "Thank you. Your report has been sent. Any reply will appear on this page.") : L2("Tiada sambungan. Aduan disimpan dan akan dihantar sendiri apabila ada internet.", "No connection. Your report is saved and will be sent when there is internet."));
   }
+  const kalH = () => {
+    try {
+      return +localStorage.getItem("kalH") || 0;
+    } catch {
+      return 0;
+    }
+  }, tkh = (t) => new Date(t).toLocaleDateString(BHS === "en" ? "en-GB" : "ms-MY", { day: "numeric", month: "long", year: "numeric" });
+  const skWidget = () => {
+    var _a2;
+    const L = (x) => "<ol>" + x.map((y) => `<li>${y}</li>`).join("") + "</ol>";
+    if (WEB) return `<div class="lap" data-n>${atas("Widget")}<div class="kad"><b>${L2("Widget pada iPhone", "Widget on iPhone")}</b><p>${L2("Apple membenarkan widget sendiri hanya untuk aplikasi dari App Store. Pelita Muslim menggunakan widget Kalendar yang sudah ada dalam iPhone: waktu solat seterusnya dipaparkan pada skrin utama atau skrin kunci, tanpa internet.", "Apple allows custom widgets only for App Store apps. Pelita Muslim uses the Calendar widget already on your iPhone: the next prayer time appears on the Home or Lock Screen, without internet.")}</p></div>
+ <div class="kad"><b>${L2("Langkah 1: masukkan waktu solat", "Step 1: add the prayer times")}</b><p>${L2("Tekan butang ini, kemudian pilih Tambah Semua (Add All). Kalendar menerima waktu bagi 60 hari dan turut mengingatkan tuan pada setiap waktu.", "Press this button, then choose Add All. Calendar receives 60 days of times and also reminds you at each prayer.")}</p><button class="utama" data-a="ics">${L2("Masukkan ke Kalendar", "Add to Calendar")}</button>${kalH() ? `<p class="kcl">${kalH() > Date.now() ? L2("Dimasukkan hingga ", "Added up to ") : L2("Sudah tamat pada ", "Ended on ")}${tkh(kalH())}.</p>` : ""}</div>
+ <div class="kad"><b>${L2("Langkah 2: letak widget di skrin utama", "Step 2: place the widget on the Home Screen")}</b>${L([L2("Tekan lama pada ruang kosong di skrin utama.", "Touch and hold an empty area of the Home Screen."), L2("Tekan Edit (atau tanda +) di atas, kemudian Tambah Widget (Add Widget).", "Tap Edit (or the + sign) at the top, then Add Widget."), L2("Cari Kalendar (Calendar) dan pilih saiz Seterusnya (Up Next) atau Senarai (List).", "Search for Calendar and choose the Up Next or List size."), L2("Tekan Tambah Widget, kemudian Selesai.", "Tap Add Widget, then Done.")])}</div>
+ <div class="kad"><b>${L2("Pada skrin kunci", "On the Lock Screen")}</b>${L([L2("Tekan lama pada skrin kunci, kemudian Sesuaikan (Customize) dan Skrin Kunci.", "Touch and hold the Lock Screen, then Customize and Lock Screen."), L2("Tekan ruang widget di bawah jam dan pilih Kalendar.", "Tap the widget area below the clock and choose Calendar.")])}</div></div>`;
+    const p = !!((_a2 = NAT == null ? void 0 : NAT.widgetBoleh) == null ? void 0 : _a2.call(NAT));
+    return `<div class="lap" data-n>${atas("Widget")}<div class="kad"><b>${L2("Waktu solat pada skrin utama", "Prayer times on your home screen")}</b><p>${L2("Widget menunjukkan waktu seterusnya dan baki masa, tanpa membuka aplikasi dan tanpa internet. Warnanya mengikut reka bentuk yang tuan pilih di Tetapan.", "The widget shows the next prayer and the time left, without opening the app and without internet. It follows the design you choose in Settings.")}</p></div>
+ ${[["lebar", L2("Waktu solat hari ini", "Today's prayer times"), L2("Enam waktu dan waktu seterusnya. Kecilkan tingginya untuk mendapat satu baris.", "Six times and the next prayer. Make it shorter for a single row.")], ["kecil", L2("Waktu seterusnya", "Next prayer"), L2("Kecil, dengan kiraan detik.", "Small, with a live countdown.")]].map(([k, t, x]) => `<div class="kad wdg"><img class="${k}" src="wp-${k}.webp" alt=""><b>${t}</b><p>${x}</p>${p ? `<button class="utama" data-a="wpin" data-i="${k}">${L2("Letak di skrin utama", "Add to home screen")}</button>` : ""}</div>`).join("")}
+ <div class="kad"><b>${p ? L2("Atau letak sendiri", "Or add it yourself") : L2("Cara meletakkannya", "How to add it")}</b>${L([L2("Tekan lama pada ruang kosong di skrin utama telefon.", "Touch and hold an empty area of the home screen."), L2("Tekan Widget.", "Tap Widgets."), L2("Cari Pelita Muslim, tekan lama pada widget pilihan dan seret ke skrin utama.", "Find Pelita Muslim, then touch and hold a widget and drag it to the home screen."), L2("Tekan lama pada widget itu untuk mengubah saiznya.", "Touch and hold the widget to resize it.")])}</div></div>`;
+  };
   const skTentang = () => `<div class="lap" data-n>${atas(L2("Tentang aplikasi", "About this app"))}<div class="kad"><b>Pelita Muslim ${VERSI.v}</b><p>${L2("Panduan harian seorang Muslim: waktu solat, kiblat, al-Quran, tempat berdekatan dan panduan fardu ain dalam satu aplikasi.", "A daily guide for a Muslim: prayer times, qibla, the Quran, nearby places and essential Islamic knowledge in one app.")}</p><button class="tpi" data-a="kel">${L2("Lihat semua kelebihan", "See everything it offers")}</button></div>
  <div class="kad"><b>${L2("Pembangun", "Developer")}</b><p>${L2("Disusun dan diterbitkan oleh Pelita Muslim.", "Compiled and published by Pelita Muslim.")}</p></div>
  <div class="kad"><b>${L2("Asas kandungan", "Basis of the content")}</b><p>${L2("Panduan hukum mengikut muktamad mazhab Syafi'i dan akidah Ahli Sunnah wal Jamaah menurut Asya'irah dan Maturidiyyah. Sumber setiap hukum dinyatakan pada kadnya.", "Rulings follow the relied-upon Shafi'i view, with the creed of Ahl al-Sunnah wal-Jama'ah according to the Ash'aris and Maturidis. The source of each ruling is given on its card.")}</p><p>${L2("Waktu solat di Malaysia mengikut jadual rasmi JAKIM. Aplikasi ini bukan aplikasi rasmi JAKIM atau mana-mana jabatan agama.", "Prayer times in Malaysia follow the official JAKIM timetable. This is not an official app of JAKIM or any religious department.")}</p><p>${L2("Aplikasi ini membantu, bukan menggantikan, pengajian dengan guru. Bagi keadaan khusus, rujuk pejabat mufti negeri tuan.", "The app supports, and does not replace, learning with a teacher. For a particular situation, consult your state mufti's office.")}</p></div>
@@ -1044,7 +1074,13 @@ var _a;
     $("#mp").innerHTML = temaK() ? menuT() : menuU();
   };
   const mula = () => `<div class="mula"><div class="kad"><div class="tri dua"><button data-g="ms" aria-pressed="${BHS === "ms"}">Melayu</button><button data-g="en" aria-pressed="${BHS === "en"}">English</button></div><h2>Selamat datang</h2><p>Aplikasi ini memerlukan dua kebenaran untuk berfungsi dengan baik.</p><p><b>Lokasi</b> untuk mengira waktu dan arah kiblat di mana sahaja tuan berada. GPS tidak memerlukan internet. Waktu dan kiblat dikira dalam telefon. Untuk mengesan masjid dan makanan halal terkini, kedudukan anggaran dihantar kepada OpenStreetMap; ini boleh ditutup.</p><p><b>Pemberitahuan</b> untuk azan dan peringatan.</p><button class="utama" data-a="mula">Teruskan</button><button class="tpi" data-a="mulas">Pilih bandar sendiri</button></div></div>`;
-  let hantarLepas = "";
+  let hantarLepas = "", widLepas = "";
+  if (WEB) setTimeout(() => {
+    const k = kalH();
+    if (!k || k - Date.now() > 5 * 864e5 || !window.kemas || sessionStorage.getItem("kalT")) return;
+    sessionStorage.setItem("kalT", "1");
+    kemas.beri(L2("Waktu solat dalam Kalendar hampir habis", "Prayer times in Calendar are running out"), L2("Tambah 60 hari lagi supaya widget dan peringatan diteruskan.", "Add 60 more days to keep the widget and reminders going."), [[L2("Tambah", "Add"), () => pergi("widget")], [L2("Nanti", "Later")]]);
+  }, 9e3);
   let tj;
   const jadualKemudian = () => {
     clearTimeout(tj);
@@ -1164,6 +1200,7 @@ var _a;
     } else if (d.r) {
       S.reka = d.r;
       simpan();
+      jadualKemudian();
       lukis2(1);
     } else if (d.u) {
       const [n, v] = d.u.split(",");
@@ -1231,7 +1268,14 @@ var _a;
     else if (d.a === "adb") {
       Aduan.buang(d.i);
       lukis2(1);
-    } else if (d.a === "ics") NAT.kalendar();
+    } else if (d.a === "ics") {
+      try {
+        localStorage.setItem("kalH", Date.now() + 60 * 864e5);
+      } catch {
+      }
+      NAT.kalendar();
+      if (skrin === "widget") setTimeout(() => lukis2(1), 1500);
+    } else if (d.a === "wpin") NAT.widgetLetak(d.i === "kecil");
     else if (d.a === "qbuka") bukaQuran();
     else if (d.a === "qmuat") {
       (_a2 = NAT == null ? void 0 : NAT.quranMuat) == null ? void 0 : _a2.call(NAT);
