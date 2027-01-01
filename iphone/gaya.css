@@ -2272,5 +2272,17 @@ input[type=range] {
 #kel.aqsa {
   background: #000a;
 }
+.jnm {
+  display: block;
+  font-size: 1.15em;
+  line-height: 1.2;
+}
+.jnm small {
+  display: block;
+  font-size: .8em;
+  font-weight: 500;
+  line-height: 1.3;
+  opacity: .9;
+}
 
 /* iPhone: kawasan di bawah aplikasi mengikut warna reka bentuk, bukan biru */html,body{background:#f1e3c8}html:has(.app.cahaya),html:has(.app.cahaya) body{background:#f3dcc0}html:has(.app.fanus),html:has(.app.fanus) body{background:#141623}html:has(.app.nabawi),html:has(.app.nabawi) body{background:#f1ead7}html:has(.app.haram),html:has(.app.haram) body{background:#0b0908}html:has(.app.aqsa),html:has(.app.aqsa) body{background:#e9eff5}html:has(.app.nabawi.s-utama),html:has(.app.nabawi.s-utama) body{background:#102e1f}html:has(.app.aqsa.s-utama),html:has(.app.aqsa.s-utama) body{background:#09264e}
