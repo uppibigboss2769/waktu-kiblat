@@ -4,7 +4,7 @@ if(!ios&&!pasang){location.replace('../pelita/');return}
 function masuk(){location.replace('./'+location.hash)}
 async function hantar(){try{await Z.mohon();ralat=''}catch(e){ralat='internet'}lukis()}
 window.K={sedia:Z.pulih().then(Z.semakKod).catch(function(){}).then(function(){if(Z.sah()&&!baru){masuk();return new Promise(function(){})}}),pasang:pasang,
- keadaan:function(){return JSON.stringify({d:Z.b('d'),nama:Z.b('nama'),pilih:+Z.b('pilih')||0,bayar:+Z.b('bayar')||0,pernah:Z.tamat()>0,sah:Z.sah(),tamat:Z.selama()?0:Z.tamat(),qr:Z.b('sampai')?Z.penjual():null,terus:q.has('terus')?Z.pelan():0,ralat:ralat,tng:false,en:false})},
+ keadaan:function(){return JSON.stringify({d:Z.b('d'),nama:Z.b('nama'),pilih:+Z.b('pilih')||0,bayar:+Z.b('bayar')||0,pernah:Z.tamat()>0,sah:Z.sah(),tamat:Z.selama()?0:Z.tamat(),qr:Z.b('sampai')?Z.penjual():null,lain:Z.dompet(),terus:q.has('terus')?Z.pelan():0,ralat:ralat,tng:false,en:false})},
  mohon:function(a,s){Z.t('nama',a.trim());Z.t('pilih',s);Z.t('mohon','');Z.t('sampai','');Z.t('bayar','');hantar()},bayar:function(){Z.t('bayar',Date.now());Z.t('mohon','');hantar()},lupa:function(){Z.t('pilih','');Z.t('bayar','')},
  kod:function(s){return Z.guna(s,true)},masuk:masuk,pemulihan:function(){return Z.b('kod')},
  salin:function(s){if(navigator.clipboard)navigator.clipboard.writeText(s).catch(function(){})},

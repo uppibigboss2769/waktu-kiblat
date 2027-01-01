@@ -2042,5 +2042,235 @@ input[type=range] {
   max-height: calc(100vh - 28px - var(--at0,0px) - var(--ab0,0px));
   overflow-y: auto;
 }
+.nabawi,
+.aqsa {
+  --f:"El Messiri",Amiri,sans-serif;
+}
+.nabawi {
+  --gb:url(nabawi-k.webp);
+  --t:#173a28;
+  --kp:#fffaf0;
+  --pn:#f1ead7;
+  --kd:#fffaee;
+  --g:#bfa062;
+  --a:#1f5a38;
+  --at:#fff6dc;
+  --r:16px;
+  --tb:#f1ead7f0;
+  --sk:#14251b;
+  --dl:#fbf7ec;
+  --jq:#a8341c;
+  background: #102e1f;
+}
+.aqsa {
+  --gb:url(aqsa-k.webp);
+  --t:#12305a;
+  --kp:#fff8e4;
+  --pn:#e9eff5;
+  --kd:#fbfcfb;
+  --g:#a9b9cc;
+  --a:#0f4f8f;
+  --at:#fff;
+  --r:16px;
+  --tb:#e9eff5f0;
+  --sk:#14233b;
+  --dl:#fbf9ef;
+  --jq:#b0361a;
+  background: #09264e;
+}
+.haram {
+  --gb:url(haram-k.webp);
+  --f:Marcellus,Amiri,serif;
+  --t:#f8e6bd;
+  --kp:#fbeecb;
+  --pn:#13100d;
+  --kd:#211b14;
+  --g:#7d6234;
+  --a:#e2b45a;
+  --at:#1a1206;
+  --r:16px;
+  --tb:#13100de6;
+  --sk:#241602;
+  --dl:#f4dca6;
+  --jq:#8c2408;
+  background: #0b0908;
+}
+.nabawi .besar {
+  left: 24px;
+  right: auto;
+  top: 96px;
+  width: 226px;
+  text-align: left;
+  justify-items: start;
+  color: #fffaf0;
+  text-shadow: 0 1px 10px #22333f, 0 0 3px #22333fcc;
+}
+.app.nabawi .besar strong {
+  font-size: 58px;
+}
+.haram .besar {
+  top: 80px;
+  color: #fbeecb;
+}
+.app.haram .besar strong {
+  font-size: 66px;
+}
+.aqsa .besar {
+  top: 76px;
+  color: #fff8e4;
+  text-shadow: 0 1px 10px #062a5a;
+}
+.app.aqsa .besar strong {
+  font-size: 66px;
+}
+.nabawi .ptt,
+.haram .ptt,
+.aqsa .ptt {
+  top: 600px;
+}
+.nabawi .ptt li,
+.aqsa .ptt li {
+  border-radius: 14px;
+}
+.nabawi .ptt li {
+  background: #1c4630;
+  border: 1px solid #c49a5299;
+  color: #fbf3dc;
+}
+.nabawi .ptt .k {
+  background: #f0d491;
+  color: #12301f;
+}
+.haram .ptt li {
+  background: #1c1610;
+  border: 1px solid #b08a3f99;
+  color: #fbeecb;
+}
+.haram .ptt .k {
+  background: #e2b45a;
+  color: #1a1206;
+}
+.aqsa .ptt li {
+  background: #123d73;
+  border: 1px solid #d3a53a99;
+  color: #fff8e4;
+}
+.aqsa .ptt .k {
+  background: #f2c95c;
+  color: #0d2c58;
+}
+.nabawi .pentas .tab,
+.haram .pentas .tab,
+.aqsa .pentas .tab {
+  height: 72px;
+  padding-bottom: 10px;
+}
+.nabawi.s-utama .tab,
+.haram.s-utama .tab,
+.aqsa.s-utama .tab {
+  color: #fbf0d2;
+}
+.nabawi .pentas > header,
+.haram .pentas > header,
+.aqsa .pentas > header {
+  text-shadow: 0 1px 6px #0008;
+}
+.nabawi .lt {
+  background: #102e1f url(nabawi-l.webp) center top/cover;
+}
+.haram .lt {
+  background: #0b0908 url(haram-l.webp) center top/cover;
+}
+.aqsa .lt {
+  background: #09264e url(aqsa-l.webp) center top/cover;
+}
+.nabawi .luas .seni,
+.haram .luas .seni,
+.aqsa .luas .seni {
+  align-self: start;
+  margin-top: 14px;
+}
+.app.nabawi .luas .besar {
+  text-align: left;
+  justify-items: start;
+}
+.app.nabawi .luas .seni {
+  justify-self: start;
+  margin-left: 14px;
+}
+.nabawi .luas .tab {
+  background: #0c2618e6;
+}
+.haram .luas .tab {
+  background: #0b0908e6;
+}
+.aqsa .luas .tab {
+  background: #07203fe6;
+}
+.rebah.nabawi .lt,
+.rebah.haram .lt,
+.rebah.aqsa .lt {
+  background-image: none;
+}
+.rebah.nabawi .lt:before,
+.rebah.haram .lt:before,
+.rebah.aqsa .lt:before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 58%;
+  background: center 46%/auto 138% no-repeat;
+  -webkit-mask-image:
+    linear-gradient(
+      90deg,
+      #000 76%,
+      #0000);
+  mask-image:
+    linear-gradient(
+      90deg,
+      #000 76%,
+      #0000);
+}
+.rebah.nabawi .lt:before {
+  background-image: url(nabawi-l.webp);
+  background-size: auto 132%;
+  background-position: 66% 12%;
+}
+.rebah.haram .lt:before {
+  background-image: url(haram-l.webp);
+}
+.rebah.aqsa .lt:before {
+  background-image: url(aqsa-l.webp);
+}
+.rebah.nabawi .luas .tgh,
+.rebah.haram .luas .tgh,
+.rebah.aqsa .luas .tgh {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  justify-items: end;
+  align-content: center;
+  padding-left: 54%;
+}
+.app.rebah.nabawi .luas .seni,
+.app.rebah.haram .luas .seni,
+.app.rebah.aqsa .luas .seni {
+  align-self: auto;
+  justify-self: center;
+  margin: 0;
+}
+.app.rebah.nabawi .luas .besar {
+  text-align: center;
+  justify-items: center;
+}
+.rebah.nabawi .luas .ptt li,
+.rebah.haram .luas .ptt li,
+.rebah.aqsa .luas .ptt li {
+  height: 84px;
+}
+#kel.nabawi,
+#kel.haram,
+#kel.aqsa {
+  background: #000a;
+}
 
-/* iPhone: kawasan di bawah aplikasi mengikut warna reka bentuk, bukan biru */html,body{background:#f1e3c8}html:has(.app.cahaya),html:has(.app.cahaya) body{background:#f3dcc0}html:has(.app.fanus),html:has(.app.fanus) body{background:#141623}
+/* iPhone: kawasan di bawah aplikasi mengikut warna reka bentuk, bukan biru */html,body{background:#f1e3c8}html:has(.app.cahaya),html:has(.app.cahaya) body{background:#f3dcc0}html:has(.app.fanus),html:has(.app.fanus) body{background:#141623}html:has(.app.nabawi),html:has(.app.nabawi) body{background:#f1ead7}html:has(.app.haram),html:has(.app.haram) body{background:#0b0908}html:has(.app.aqsa),html:has(.app.aqsa) body{background:#e9eff5}html:has(.app.nabawi.s-utama),html:has(.app.nabawi.s-utama) body{background:#102e1f}html:has(.app.aqsa.s-utama),html:has(.app.aqsa.s-utama) body{background:#09264e}

@@ -17,4 +17,4 @@ const KAEDAH = {
 for (const [k, s] of [["EG", "SY LB LY SD PS IQ"], ["PK", "IN BD AF NP LK"], ["US", "CA"], ["SA", "YE"]]) for (const c of s.split(" ")) KAEDAH[c] = KAEDAH[k];
 const SOLAT = ["subuh", "syuruk", "zuhur", "asar", "maghrib", "isyak"], NAMA = { subuh: "Subuh", syuruk: "Syuruk", zuhur: "Zuhur", asar: "Asar", maghrib: "Maghrib", isyak: "Isyak" };
 const BULAN = "Januari Februari Mac April Mei Jun Julai Ogos September Oktober November Disember".split(" "), HARI = "Ahad Isnin Selasa Rabu Khamis Jumaat Sabtu".split(" "), HIJ = ["Muharam", "Safar", "Rabiulawal", "Rabiulakhir", "Jamadilawal", "Jamadilakhir", "Rejab", "Syaaban", "Ramadan", "Syawal", "Zulkaedah", "Zulhijah"];
-const REKA = [["kubah", "Kubah Isfahan"], ["cahaya", "Cahaya Kekisi"], ["fanus", "Tanglung Kaherah"]];
+const REKA = [["kubah", "Kubah Isfahan"], ["cahaya", "Cahaya Kekisi"], ["fanus", "Tanglung Kaherah"], ["nabawi", "Masjid Nabawi"], ["haram", "Masjidil Haram"], ["aqsa", "Masjid al-Aqsa"]], PETAK = (r) => !["kubah", "cahaya"].includes(r), GELAP = ["fanus", "haram"];
