@@ -2279,7 +2279,7 @@ input[type=range] {
 }
 .jnm small {
   display: block;
-  font-size: .8em;
+  font-size: .66em;
   font-weight: 500;
   line-height: 1.3;
   opacity: .9;
@@ -2301,12 +2301,12 @@ input[type=range] {
   display: block;
 }
 .nmu b {
-  font-size: 23px;
+  font-size: 25px;
   line-height: 1.15;
   font-weight: 700;
 }
 .nmu small {
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.2;
   font-weight: 500;
 }

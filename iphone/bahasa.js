@@ -11,7 +11,7 @@ const EN = {
   "Sedang menyediakan al-Quran. Ia boleh dibuka sebentar lagi.": "Preparing the Quran. You can open it in a moment.",
   "Muat turun terhenti. Semak internet dan cuba lagi; ia akan disambung dari tempat tadi.": "The download stopped. Check the internet and try again; it will carry on from there.",
   "Ruang telefon tidak mencukupi. Kosongkan kira-kira 100 MB dan cuba lagi.": "The phone is short of space. Free about 100 MB and try again.",
-  "Versi al-Quran ini memerlukan Muslim Torch (Pelita Muslim) yang lebih baharu. Kemas kini aplikasi dahulu.": "This Quran version needs a newer Muslim Torch (Pelita Muslim). Update the app first.",
+  "Versi al-Quran ini memerlukan Pelita Muslim (Muslim Torch) yang lebih baharu. Kemas kini aplikasi dahulu.": "This Quran version needs a newer Pelita Muslim (Muslim Torch). Update the app first.",
   "Simpanan bacaan sama dengan aplikasi Mushaf Waqaf dalam pelayar ini.": "Saved readings are shared with the Mushaf Waqaf app in this browser.",
   "Semua halaman sudah ada dalam telefon. Internet tidak diperlukan untuk membaca.": "All pages are on the phone. No internet is needed to read.",
   "Sebahagian halaman belum disimpan. Ia akan diambil apabila dibuka.": "Some pages are not stored yet. They are fetched when opened.",
